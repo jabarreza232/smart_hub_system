@@ -85,7 +85,7 @@ resources/
     └── app.css                # Tailwind CSS
 ```
 
-## ��� Komponen yang tersedia
+## 🎨 Komponen yang tersedia
 
 ### MainLayout.vue
 Layout utama dengan:
