@@ -1,15 +1,20 @@
 # 🏢 Smart-Hub Management System
 
-Smart-Hub Management System adalah solusi digital untuk mengelola inventaris peralatan studio, ruang kerja, dan proses peminjaman secara terpusat. Aplikasi ini membantu admin mengontrol ketersediaan alat, sementara anggota dapat melakukan reservasi dan check-in secara mandiri melalui antarmuka yang sederhana.
+## Summary
+Smart-Hub Management System adalah platform digital yang membantu mengelola inventaris alat, jadwal peminjaman, dan proses check-in/check-out secara terpusat. Aplikasi ini memudahkan admin mengontrol fasilitas, sekaligus memberi anggota akses untuk melakukan reservasi secara mandiri.
 
-## ✨ Deskripsi Singkat
+## 🔧 Stack / Teknis
+- **Bahasa Pemrograman:** PHP, JavaScript
+- **Framework Backend:** Laravel
+- **Frontend:** Vue 3, Inertia.js, Tailwind CSS
+- **Database:** MySQL / MariaDB
+- **API:** RESTful API berbasis Laravel Sanctum
+- **AI Recommendation:** dapat dikembangkan dengan integrasi OpenAI API untuk rekomendasi peminjaman alat, auto-summary aktivitas, atau chatbot bantuan pengguna
 
-Sistem ini dirancang untuk memudahkan pengelolaan fasilitas komunitas kreatif dengan dua akses pengguna yang berbeda:
+## 🔄 Flow Aplikasi
+Secara garis besar, alur aplikasi berjalan dari autentikasi pengguna, pemantauan inventaris, hingga reservasi dan penggunaan fasilitas. Admin dapat mengelola data alat dan melihat riwayat booking, sedangkan member dapat mencari ketersediaan, membuat reservasi, lalu melakukan check-in dan check-out saat penggunaan selesai.
 
-1. **Dashboard Admin:** Digunakan untuk mengelola data alat, memantau jadwal peminjaman, serta mengontrol status ketersediaan fasilitas.
-2. **Aplikasi Member/Tablet:** Digunakan oleh anggota untuk melihat alat yang tersedia, membuat reservasi, dan melakukan check-in/check-out secara cepat.
-
-## 🔧 Fitur Utama
+## ✨ Fitur Utama
 
 - **Role-Based Access Control (RBAC):** Pembagian hak akses berdasarkan peran admin dan member.
 - **Manajemen Inventaris Terpusat:** Pemantauan stok alat dan lokasi penggunaan dengan sistem SKU.
@@ -30,13 +35,13 @@ Sistem ini dirancang untuk memudahkan pengelolaan fasilitas komunitas kreatif de
 
 Berikut adalah empat tampilan utama aplikasi yang mewakili alur kerja sistem:
 
-![Dashboard Admin](public/screenshots/dashboard-admin.svg)
+![Dashboard Admin](public/screenshots/dashboard-admin.png)
 
-![Manajemen Peralatan](public/screenshots/equipment-management.svg)
+![Manajemen Peralatan](public/screenshots/equipment-management.png)
 
-![Alur Booking](public/screenshots/booking-flow.svg)
+![Aplikasi Member](public/screenshots/member-tablet.png)
 
-![Aplikasi Member/Tablet](public/screenshots/member-tablet.svg)
+![Alur Booking](public/screenshots/booking-flow.png)
 
 ---
 
@@ -109,6 +114,23 @@ Aktifkan server pengembangan bawaan dari Laravel.
 ```Bash
 php artisan serve
 ```
+
+### 8. Jalankan Frontend Inertia.js + Vue 3
+Untuk menjalankan tampilan frontend berbasis Inertia.js dan Vue 3, buka terminal baru lalu jalankan:
+
+```bash
+npm install
+npm run dev
+```
+
+Setelah itu, buka browser ke alamat:
+
+```text
+http://127.0.0.1:8000
+```
+
+> Catatan: jalankan `php artisan serve` di satu terminal dan `npm run dev` di terminal lain agar backend dan frontend bisa berjalan bersamaan.
+
 ## 🔑 Kredensial Pengujian (Seeder)
 
 Gunakan kredensial berikut untuk melakukan pengujian integrasi API via Postman atau Insomnia. 
