@@ -1,25 +1,42 @@
-# 🏢 Smart-Hub Management System (Backend API)
+# 🏢 Smart-Hub Management System
 
-Smart-Hub Management System adalah sebuah platform *backend* berbasis REST API yang dirancang khusus untuk komunitas kreatif lokal. Sistem ini mengelola inventaris peralatan studio dan ruang kerja (*workspace*), serta memfasilitasi proses peminjaman secara mandiri.
+Smart-Hub Management System adalah solusi digital untuk mengelola inventaris peralatan studio, ruang kerja, dan proses peminjaman secara terpusat. Aplikasi ini membantu admin mengontrol ketersediaan alat, sementara anggota dapat melakukan reservasi dan check-in secara mandiri melalui antarmuka yang sederhana.
 
-Tantangan utama yang diselesaikan oleh sistem ini adalah melayani dua titik akses pengguna secara bersamaan dengan tingkat otorisasi yang berbeda:
-1. **Web Dashboard (Admin):** Digunakan oleh pengelola untuk melakukan CRUD inventaris, memantau jadwal peminjaman, dan menganalisis metrik penggunaan fasilitas.
-2. **Aplikasi Tablet (Anggota):** Digunakan oleh anggota komunitas di lokasi (*on-site*) untuk menelusuri ketersediaan alat, membuat reservasi, dan melakukan proses *check-in*/*check-out* menggunakan sistem pemindaian SKU/Barcode secara *real-time*.
+## ✨ Deskripsi Singkat
 
-## ✨ Fitur Utama
+Sistem ini dirancang untuk memudahkan pengelolaan fasilitas komunitas kreatif dengan dua akses pengguna yang berbeda:
 
-*   **Role-Based Access Control (RBAC):** Pemisahan hak akses menggunakan token abilities (Laravel Sanctum) antara Admin dan Member.
-*   **Manajemen Inventaris Terpusat:** Pelacakan stok alat dan ruangan beserta lokasinya menggunakan SKU (*Stock Keeping Unit*).
-*   **Sistem Reservasi Presisi:** Memisahkan antara waktu reservasi yang direncanakan (`start_time`, `end_time`) dengan waktu penggunaan aktual di lapangan (`actual_check_in`, `actual_check_out`) untuk keperluan audit.
-*   **Real-time Check-In API:** Transaksi *database* yang aman (menggunakan *DB Transactions*) untuk mencegah selisih stok saat proses *check-in/out*.
-*   **Custom API Resources:** Respon JSON yang telah di-*flatten* dan dioptimalkan untuk integrasi *frontend* yang mudah.
+1. **Dashboard Admin:** Digunakan untuk mengelola data alat, memantau jadwal peminjaman, serta mengontrol status ketersediaan fasilitas.
+2. **Aplikasi Member/Tablet:** Digunakan oleh anggota untuk melihat alat yang tersedia, membuat reservasi, dan melakukan check-in/check-out secara cepat.
+
+## 🔧 Fitur Utama
+
+- **Role-Based Access Control (RBAC):** Pembagian hak akses berdasarkan peran admin dan member.
+- **Manajemen Inventaris Terpusat:** Pemantauan stok alat dan lokasi penggunaan dengan sistem SKU.
+- **Sistem Reservasi Presisi:** Menjaga perbedaan antara jadwal reservasi dan penggunaan aktual untuk kebutuhan audit.
+- **Check-In/Check-Out Real-Time:** Proses transaksi aman untuk mencegah selisih stok saat pemakaian alat.
+- **API Responsif dan Terstruktur:** Data JSON yang rapi untuk integrasi frontend maupun aplikasi mobile.
 
 ## 🛠️ Teknologi yang Digunakan
 
-*   **Framework:** Laravel 10 / 11
-*   **Language:** PHP 8.1+
-*   **Database:** MySQL / MariaDB
-*   **Authentication:** Laravel Sanctum (Token-based Auth)
+- **Backend:** Laravel 13
+- **Frontend:** Inertia.js, Vue 3, Tailwind CSS
+- **Bahasa Pemrograman:** PHP 8.3+
+- **Database:** MySQL / MariaDB
+- **Autentikasi:** Laravel Sanctum
+- **Build Tool:** Vite
+
+## 📸 Screenshot Aplikasi
+
+Berikut adalah empat tampilan utama aplikasi yang mewakili alur kerja sistem:
+
+![Dashboard Admin](public/screenshots/dashboard-admin.svg)
+
+![Manajemen Peralatan](public/screenshots/equipment-management.svg)
+
+![Alur Booking](public/screenshots/booking-flow.svg)
+
+![Aplikasi Member/Tablet](public/screenshots/member-tablet.svg)
 
 ---
 

@@ -1,53 +1,83 @@
 <?php
-
 namespace App\Models;
-
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
+ 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-
-#[Fillable(['name', 'email', 'password', 'is_active'])]
-#[Hidden(['password', 'remember_token', 'profile'])]
+ 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasApiTokens, Notifiable;
-
-
-    protected $appends = ['full_name'];
-
+    use HasApiTokens, HasFactory, Notifiable;
+    
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role_id',
+        'is_active',
+    ];
+ 
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+ 
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'is_active' => 'boolean',
+    ];
+ 
+    // Relationships
     public function role()
     {
         return $this->belongsTo(Role::class);
     }
+ 
     public function profile()
     {
         return $this->hasOne(Profile::class);
     }
-    public function hasRole($roleName)
+ 
+    public function bookings()
     {
-        return $this->role->name === $roleName;
+        return $this->hasMany(Booking::class);
     }
+ 
+    // Accessors & Mutators
     public function getFullNameAttribute()
     {
-        // Kita ambil full_name dari relasi profile, jika tidak ada return null
-        return $this->profile->full_name ?? null;
+        return $this->name;
     }
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+ 
+    // Helper Methods
+    public function isAdmin()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return $this->role_id === 1;
+    }
+ 
+    public function isMember()
+    {
+        return $this->role_id === 2;
+    }
+ 
+    public function getActiveBookingsCount()
+    {
+        return $this->bookings()->where('status', 'active')->count();
+    }
+ 
+    public function getCompletedBookingsCount()
+    {
+        return $this->bookings()->where('status', 'completed')->count();
+    }
+ 
+    public function getPendingBookingsCount()
+    {
+        return $this->bookings()->where('status', 'pending')->count();
+    }
+ 
+    public function canBook()
+    {
+        return $this->is_active && $this->isMember();
     }
 }

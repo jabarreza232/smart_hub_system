@@ -28,9 +28,19 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         return array_merge(parent::share($request), [
-            'auth' => [
-                'user' => $request->user(),
+          'auth' => [
+                'user' => $request->user() ? [
+                    'id' => $request->user()->id,
+                    'name' => $request->user()->name,
+                    'email' => $request->user()->email,
+                    'role_id' => $request->user()->role_id,
+                    
+                    // Sangat penting untuk frontend v-if
+                ] : null,
             ],
+            'flash' => [
+            'token' => $request->session()->get('token'),
+        ],
         ]);
     }
 }
