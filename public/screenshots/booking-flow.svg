@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#fefce8"/>
+  <rect x="80" y="80" width="1120" height="560" rx="24" fill="#ffffff" stroke="#fde68a" stroke-width="3"/>
+  <circle cx="260" cy="260" r="90" fill="#f59e0b"/>
+  <circle cx="640" cy="260" r="90" fill="#fbbf24"/>
+  <circle cx="1020" cy="260" r="90" fill="#f59e0b"/>
+  <rect x="180" y="430" width="920" height="140" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text x="210" y="275" fill="#ffffff" font-family="Arial, sans-serif" font-size="30">Book</text>
+  <text x="590" y="275" fill="#ffffff" font-family="Arial, sans-serif" font-size="30">Check-in</text>
+  <text x="970" y="275" fill="#ffffff" font-family="Arial, sans-serif" font-size="30">Done</text>
+  <text x="220" y="500" fill="#92400e" font-family="Arial, sans-serif" font-size="28">Booking Workflow</text>
+</svg>
